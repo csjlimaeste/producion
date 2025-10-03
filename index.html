@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía de Producción Judicial: Eje de Protección</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            height: 60vh;
+            max-height: 500px;
+        }
+        .kpi-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            text-align: center;
+        }
+        .kpi-number {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+        .kpi-label {
+            font-weight: 600;
+            color: #475569;
+        }
+        .section-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            margin-bottom: 2rem;
+        }
+        .delay-indicator {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 0.875rem;
+            color: white;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+<!-- Chosen Palette: Energetic & Playful -->
+<!-- Application Structure Plan: A top-to-bottom narrative scrolling infographic. The flow starts with high-impact KPIs (big numbers) to hook the user. It then moves into three core thematic sections: 1. Production of final rulings, 2. Analysis of procedural speed and backlogs, and 3. Evolution of caseloads over time. It concludes with actionable recommendations. This linear narrative structure guides the user through the report's key findings logically, starting from outcomes, moving to process issues, then trends, and finally solutions. -->
+<!-- Visualization & Content Choices: 
+- Report Info: Overall MP Grant Rate -> Goal: Inform -> Viz: Donut Chart (Chart.js) -> Justification: Provides a simple, high-level summary of all decisions.
+- Report Info: Autos Finales per Sede -> Goal: Compare/Composition -> Viz: Detailed Grouped Bar Charts by court and month -> Justification: Provides a complete and granular view of the monthly production data for each individual court, allowing for rigorous trend analysis as requested.
+- Report Info: Escritos Pendientes -> Goal: Compare/Rank -> Viz: Horizontal Bar Chart with global scaling -> Justification: The bar chart ranks backlog volume. A unified global scale provides a realistic and objective comparison of workload across all courts.
+- Report Info: Evolución de Carga Procesal -> Goal: Change -> Viz: Three separate Multi-Line Charts (Chart.js) with data labels and semantic coloring -> Justification: Correctly visualizes trends for each judicial group independently. Semantic colors (Green/Yellow/Red) for process stages enhance immediate comprehension.
+- Report Info: Recomendaciones -> Goal: Organize/Inform -> Viz: Styled list with Unicode icons (HTML/Tailwind) -> Justification: Converts text recommendations into a scannable, visually organized action plan. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight">Módulo Judicial Integrado en Violencia contra las Mujeres e Integrantes del Grupo Familiar de La Corte Superior de Justicia de Lima Este</h1>
+            <p class="text-lg text-slate-600 mt-2">Informe situacional de producción judicial del área funcional de protección del tercer trimestre del 2025</p>
+        </header>
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <div class="kpi-card">
+                <p class="kpi-number text-[#ef4444]">481</p>
+                <p class="kpi-label">Escritos Pendientes en Sede Jazmines</p>
+            </div>
+            <div class="kpi-card">
+                <p class="kpi-number text-[#f59e0b]">54 Días</p>
+                <p class="kpi-label">Retraso Máximo Registrado (4° Juzgado Puruchuco II)</p>
+            </div>
+            <div class="kpi-card">
+                <p class="kpi-number" style="color: #22c55e;">69%</p>
+                <p class="kpi-label">Tasa de MP Otorgadas en Huaycán</p>
+            </div>
+            <div class="kpi-card">
+                <p class="kpi-number" style="color: #22c55e;">3</p>
+                <p class="kpi-label">Juzgados que Cumplen Plazo Legal</p>
+            </div>
+        </section>
+
+        <section class="section-card">
+            <h2 class="text-3xl font-bold text-center text-slate-900 mb-2">Producción Detallada de Autos Finales por Juzgado y Mes</h2>
+            <p class="text-center text-slate-600 max-w-3xl mx-auto mb-8">Análisis granular de la producción de resoluciones sobre medidas de protección (MP). Las barras <span class="font-bold px-1 rounded" style="color: #000000; background-color: #A7F2A8;">verdes</span> representan los autos que otorgan MP, mientras que las <span class="font-bold px-1 rounded" style="color: #000000; background-color: #FFB0B0;">rojas</span> representan los que no las otorgan. Esta vista permite comparar el rendimiento mensual de cada juzgado.</p>
+            <div class="space-y-12">
+                <div class="p-4 rounded-lg bg-slate-50">
+                    <h3 class="text-xl font-bold text-center mb-4">Sede Puruchuco II</h3>
+                    <div class="chart-container"><canvas id="puruchucoAutosChart"></canvas></div>
+                </div>
+                <div class="p-4 rounded-lg bg-slate-50">
+                    <h3 class="text-xl font-bold text-center mb-4">Sede Jazmines</h3>
+                    <div class="chart-container"><canvas id="jazminesAutosChart"></canvas></div>
+                </div>
+                <div class="p-4 rounded-lg bg-slate-50">
+                    <h3 class="text-xl font-bold text-center mb-4">Juzgados Periféricos</h3>
+                    <div class="chart-container"><canvas id="perifericosAutosChart"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card">
+            <h2 class="text-3xl font-bold text-center text-slate-900 mb-2">Celeridad Procesal: Escritos Pendientes</h2>
+            <p class="text-center text-slate-600 max-w-3xl mx-auto mb-8">La Sede Jazmines presenta una situación crítica, acumulando más del 50% de los escritos pendientes. El plazo legal para atender un escrito es de 48 horas (2 días), un estándar incumplido por la mayoría de juzgados.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">Sede Puruchuco II</h3>
+                    <div id="puruchucoPendientes" class="space-y-3"></div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">Sede Jazmines</h3>
+                    <div id="jazminesPendientes" class="space-y-3"></div>
+                </div>
+                <div class="md:col-span-2">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">Juzgados Periféricos</h3>
+                    <div id="perifericosPendientes" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card">
+            <h2 class="text-3xl font-bold text-center text-slate-900 mb-2">Evolución de la Carga Procesal</h2>
+            <p class="text-center text-slate-600 max-w-3xl mx-auto mb-8">El color de las líneas representa la etapa procesal: <span class="font-bold text-green-500">Calificación</span>, <span class="font-bold text-yellow-500">Impugnación</span> y <span class="font-bold text-red-500">Ejecución</span>. Se observa un preocupante aumento de casos en la etapa de ejecución, lo que indica futuros desafíos en el seguimiento de medidas.</p>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-8">
+                 <div class="p-4 rounded-lg bg-slate-50">
+                    <h3 class="text-xl font-bold text-center mb-4">Sede Puruchuco II</h3>
+                    <div class="chart-container h-80 max-h-320px"><canvas id="evolucionPuruchucoChart"></canvas></div>
+                </div>
+                <div class="p-4 rounded-lg bg-slate-50">
+                    <h3 class="text-xl font-bold text-center mb-4">Sede Jazmines</h3>
+                    <div class="chart-container h-80 max-h-320px"><canvas id="evolucionJazminesChart"></canvas></div>
+                </div>
+                <div class="p-4 rounded-lg bg-slate-50">
+                    <h3 class="text-xl font-bold text-center mb-4">Juzgados Periféricos</h3>
+                    <div class="chart-container h-80 max-h-320px"><canvas id="evolucionPerifericosChart"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card">
+             <h2 class="text-3xl font-bold text-center text-slate-900 mb-8">Recomendaciones Estratégicas</h2>
+             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <div class="bg-slate-50 p-6 rounded-lg">
+                    <p class="text-2xl mb-2">🎯</p>
+                    <h3 class="font-bold text-lg mb-1">Optimización de la Gestión del Despacho</h3>
+                    <p class="text-slate-600">Implementar un modelo de gestión estandarizado centrado en la optimización de flujos de trabajo para identificar cuellos de botella y garantizar el cumplimiento riguroso de los plazos legales en la tramitación de escritos.</p>
+                </div>
+                 <div class="bg-slate-50 p-6 rounded-lg">
+                    <p class="text-2xl mb-2">💡</p>
+                    <h3 class="font-bold text-lg mb-1">Estandarización de Protocolos de Actuación</h3>
+                    <p class="text-slate-600">Desarrollar y socializar un manual de buenas prácticas que unifique los procedimientos más eficaces, asegurando un nivel de servicio homogéneo y de alta calidad en todos los órganos jurisdiccionales del módulo.</p>
+                </div>
+                 <div class="bg-slate-50 p-6 rounded-lg">
+                    <p class="text-2xl mb-2">⚖️</p>
+                    <h3 class="font-bold text-lg mb-1">Fortalecimiento de la Coherencia Jurisdiccional</h3>
+                    <p class="text-slate-600">Fomentar plenos y talleres de análisis jurídico para discutir criterios interpretativos y unificar la aplicación de la normativa, promoviendo la previsibilidad y la seguridad jurídica en las decisiones.</p>
+                </div>
+                 <div class="bg-slate-50 p-6 rounded-lg">
+                    <p class="text-2xl mb-2">📈</p>
+                    <h3 class="font-bold text-lg mb-1">Articulación para una Ejecución Efectiva</h3>
+                    <p class="text-slate-600">Desarrollar plataformas tecnológicas y protocolos de comunicación interinstitucional (PNP, CEM) para monitorear en tiempo real el cumplimiento de las medidas de protección y garantizar una tutela efectiva.</p>
+                </div>
+             </div>
+        </section>
+
+    </div>
+
+    <footer class="text-center mt-12 py-8 border-t border-slate-200 text-slate-500 text-sm">
+        <p><span class="font-semibold">Recopilación de datos:</span> J. García Valverde</p>
+        <p><span class="font-semibold">Interpretación y diseño:</span> GLM. Barrios Romero</p>
+    </footer>
+
+    <script>
+        Chart.register(ChartDataLabels);
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            return Array.isArray(label) ? label.join(' ') : label;
+        };
+        
+        const chartDefaultOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        boxWidth: 20,
+                        padding: 20,
+                        font: {
+                            weight: '600'
+                        }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                },
+                datalabels: {
+                    display: false
+                }
+            },
+            scales: {
+                x: {
+                    grid: { display: false },
+                    ticks: {
+                        font: {
+                            weight: '600'
+                        }
+                    }
+                },
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        color: '#e2e8f0',
+                        borderDash: [5, 5]
+                    }
+                }
+            }
+        };
+        
+        const createDetailedProductionChart = (canvasId, data) => {
+            const ctx = document.getElementById(canvasId).getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.labels,
+                    datasets: [
+                        { label: 'Otorgan MP - Julio', data: data.julio.si, backgroundColor: '#A7F2A8', stack: 'Julio' },
+                        { label: 'No Otorgan MP - Julio', data: data.julio.no, backgroundColor: '#FFB0B0', stack: 'Julio' },
+                        { label: 'Otorgan MP - Agosto', data: data.agosto.si, backgroundColor: '#A7F2A8', stack: 'Agosto' },
+                        { label: 'No Otorgan MP - Agosto', data: data.agosto.no, backgroundColor: '#FFB0B0', stack: 'Agosto' },
+                        { label: 'Otorgan MP - Setiembre', data: data.setiembre.si, backgroundColor: '#A7F2A8', stack: 'Setiembre' },
+                        { label: 'No Otorgan MP - Setiembre', data: data.setiembre.no, backgroundColor: '#FFB0B0', stack: 'Setiembre' }
+                    ]
+                },
+                options: {
+                    ...chartDefaultOptions,
+                    plugins: {
+                        ...chartDefaultOptions.plugins,
+                        datalabels: {
+                            display: true,
+                            color: '#000000',
+                            font: { weight: 'bold', size: 9 },
+                            formatter: (value) => (value > 10 ? value : ''),
+                        },
+                         legend: { display: false }
+                    },
+                    scales: {
+                        x: { stacked: true },
+                        y: { stacked: true }
+                    }
+                }
+            });
+        };
+
+        const puruchucoAutosData = {
+            labels: ['4° Juz.', '5° Juz.', '6° Juz.', '7° Juz.', '8° Juz.', '9° Juz.', '10° Juz.'],
+            julio: { si: [36, 45, 32, 41, 33, 44, 42], no: [64, 119, 66, 42, 43, 50, 58] },
+            agosto: { si: [34, 13, 34, 70, 43, 58, 47], no: [33, 25, 70, 96, 71, 77, 40] },
+            setiembre: { si: [74, 37, 50, 41, 31, 29, 49], no: [78, 84, 98, 58, 40, 43, 38] }
+        };
+        createDetailedProductionChart('puruchucoAutosChart', puruchucoAutosData);
+
+        const jazminesAutosData = {
+            labels: ['7° Juz.', '8° Juz.', '9° Juz.', '10° Juz.', '11° Juz.'],
+            julio: { si: [57, 65, 32, 64, 50], no: [58, 61, 29, 37, 61] },
+            agosto: { si: [54, 40, 51, 62, 49], no: [53, 54, 60, 40, 52] },
+            setiembre: { si: [76, 42, 67, 75, 73], no: [60, 44, 54, 42, 79] }
+        };
+        createDetailedProductionChart('jazminesAutosChart', jazminesAutosData);
+
+        const perifericosAutosData = {
+            labels: ['Chosica', 'S.A. Chaclla', 'Huaycán'],
+            julio: { si: [95, 51, 46], no: [70, 46, 23] },
+            agosto: { si: [126, 44, 51], no: [67, 33, 23] },
+            setiembre: { si: [143, 50, 66], no: [57, 47, 27] }
+        };
+        createDetailedProductionChart('perifericosAutosChart', perifericosAutosData);
+
+
+        const renderPendientes = (containerId, data, globalMax) => {
+            const container = document.getElementById(containerId);
+            let html = '';
+            data.forEach(item => {
+                const barWidth = (item.pendientes / globalMax) * 100;
+                let delayColor = 'bg-green-500';
+                if (item.retraso > 2) delayColor = 'bg-yellow-500';
+                if (item.retraso > 30) delayColor = 'bg-red-500';
+                
+                html += `
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-semibold text-slate-700">${item.label}</span>
+                            <span class="delay-indicator ${delayColor}">${item.retraso} días</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-4">
+                            <div class="h-4 rounded-full flex items-center justify-end pr-2 text-white font-bold text-xs" style="width: ${barWidth}%; background-color: #ADADAD;">
+                                ${item.pendientes}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        };
+        
+        const puruchucoPendientesData = [
+            { label: '4° Juzgado', pendientes: 33, retraso: 54 },
+            { label: '5° Juzgado', pendientes: 4, retraso: 2 },
+            { label: '6° Juzgado', pendientes: 52, retraso: 11 },
+            { label: '7° Juzgado', pendientes: 14, retraso: 5 },
+            { label: '8° Juzgado', pendientes: 86, retraso: 12 },
+            { label: '9° Juzgado', pendientes: 19, retraso: 2 },
+            { label: '10° Juzgado', pendientes: 31, retraso: 19 },
+        ];
+        const jazminesPendientesData = [
+            { label: '7° Juzgado', pendientes: 94, retraso: 22 },
+            { label: '8° Juzgado', pendientes: 112, retraso: 31 },
+            { label: '9° Juzgado', pendientes: 129, retraso: 19 },
+            { label: '10° Juzgado', pendientes: 106, retraso: 22 },
+            { label: '11° Juzgado', pendientes: 40, retraso: 14 },
+        ];
+        const perifericosPendientesData = [
+            { label: 'Chosica', pendientes: 73, retraso: 34 },
+            { label: 'San Antonio de Chaclla', pendientes: 1, retraso: 1 },
+            { label: 'Huaycán', pendientes: 17, retraso: 5 },
+        ];
+
+        const allPendientes = [
+            ...puruchucoPendientesData.map(d => d.pendientes),
+            ...jazminesPendientesData.map(d => d.pendientes),
+            ...perifericosPendientesData.map(d => d.pendientes)
+        ];
+        const globalMaxPendientes = Math.max(...allPendientes);
+
+        renderPendientes('puruchucoPendientes', puruchucoPendientesData, globalMaxPendientes);
+        renderPendientes('jazminesPendientes', jazminesPendientesData, globalMaxPendientes);
+        renderPendientes('perifericosPendientes', perifericosPendientesData, globalMaxPendientes);
+        
+        
+        const createEvolucionChart = (canvasId, datasets) => {
+            const ctx = document.getElementById(canvasId).getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Julio', 'Agosto', 'Septiembre'],
+                    datasets: datasets
+                },
+                options: {
+                    ...chartDefaultOptions,
+                    layout: {
+                        padding: {
+                            top: 30
+                        }
+                    },
+                    plugins: {
+                        ...chartDefaultOptions.plugins,
+                        legend: {
+                            ...chartDefaultOptions.plugins.legend,
+                            labels: {
+                                ...chartDefaultOptions.plugins.legend.labels,
+                                boxWidth: 10,
+                                font: { size: 10 }
+                            }
+                        },
+                        datalabels: {
+                            display: true,
+                            align: 'end',
+                            anchor: 'end',
+                            backgroundColor: (context) => context.dataset.borderColor,
+                            borderRadius: 4,
+                            color: 'white',
+                            font: { weight: 'bold', size: 9 },
+                            padding: 4,
+                            formatter: (value) => new Intl.NumberFormat('es-PE', { notation: 'compact' }).format(value)
+                        }
+                    }
+                }
+            });
+        };
+
+        createEvolucionChart('evolucionPuruchucoChart', [
+            { label: 'Calificación', data: [206, 219, 179], borderColor: '#22c55e', tension: 0.3 },
+            { label: 'Impugnación', data: [5338, 5128, 4973], borderColor: '#f59e0b', tension: 0.3 },
+            { label: 'Ejecución', data: [20285, 20113, 20265], borderColor: '#ef4444', tension: 0.3 }
+        ]);
+        createEvolucionChart('evolucionJazminesChart', [
+            { label: 'Calificación', data: [77, 84, 87], borderColor: '#22c55e', tension: 0.3 },
+            { label: 'Impugnación', data: [5191, 5071, 5024], borderColor: '#f59e0b', tension: 0.3 },
+            { label: 'Ejecución', data: [30590, 30957, 31291], borderColor: '#ef4444', tension: 0.3 }
+        ]);
+        createEvolucionChart('evolucionPerifericosChart', [
+            { label: 'Calificación', data: [91, 76, 94], borderColor: '#22c55e', tension: 0.3 },
+            { label: 'Impugnación', data: [6647, 6433, 6480], borderColor: '#f59e0b', tension: 0.3 },
+            { label: 'Ejecución', data: [5208, 5293, 5384], borderColor: '#ef4444', tension: 0.3 }
+        ]);
+
+    </script>
+</body>
+</html>
